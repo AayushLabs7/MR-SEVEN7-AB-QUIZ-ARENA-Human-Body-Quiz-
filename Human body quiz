@@ -1,0 +1,1274 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>MR SEVEN7-AB QUIZ ARENA • Human Body Quiz</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-deep: #040918;
+      --bg-navy: #0a1633;
+      --cyan: #22d3ee;
+      --cyan-glow: rgba(34, 211, 238, 0.38);
+      --gold: #facc15;
+      --gold-deep: #eab308;
+      --gold-glow: rgba(250, 204, 21, 0.32);
+      --green: #22c55e;
+      --red: #ef4444;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      min-height: 100%;
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      color: #f8fafc;
+      background:
+        radial-gradient(circle at 18% 12%, rgba(34, 211, 238, 0.16), transparent 36%),
+        radial-gradient(circle at 82% 8%, rgba(250, 204, 21, 0.12), transparent 32%),
+        radial-gradient(circle at 50% 90%, rgba(37, 99, 235, 0.18), transparent 44%),
+        linear-gradient(160deg, var(--bg-deep) 0%, var(--bg-navy) 52%, #050c20 100%);
+      background-attachment: fixed;
+      overflow-x: hidden;
+    }
+
+    /* Subtle animated spotlight overlay */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      background:
+        linear-gradient(rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
+      background-size: 46px 46px;
+      mask-image: radial-gradient(circle at center, rgba(0,0,0,0.65), transparent 80%);
+      z-index: 0;
+    }
+
+    .app-shell {
+      position: relative;
+      z-index: 1;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Glassmorphic Arena Panels */
+    .glass-panel {
+      background: linear-gradient(180deg, rgba(15, 28, 63, 0.86) 0%, rgba(8, 17, 42, 0.90) 100%);
+      border: 1px solid rgba(34, 211, 238, 0.24);
+      box-shadow:
+        0 20px 50px rgba(0, 0, 0, 0.48),
+        inset 0 1px 0 rgba(255, 255, 255, 0.1);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+    }
+
+    .brand-title {
+      background: linear-gradient(90deg, #ffffff 0%, #67e8f9 48%, #facc15 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      letter-spacing: 0.06em;
+    }
+
+    /* Entrance & Transition Animations */
+    @keyframes fadeSlideUp {
+      0% { opacity: 0; transform: translateY(22px) scale(0.985); }
+      100% { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    @keyframes fadeSlideOut {
+      0% { opacity: 1; transform: translateY(0) scale(1); }
+      100% { opacity: 0; transform: translateY(-18px) scale(0.985); }
+    }
+
+    .question-enter {
+      animation: fadeSlideUp 0.55s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    .question-exit {
+      animation: fadeSlideOut 0.38s cubic-bezier(0.4, 0, 1, 1) forwards;
+    }
+
+    /* Emoji Pop + Float + Glow */
+    @keyframes emojiPop {
+      0% { opacity: 0; transform: scale(0.35) rotate(-8deg); }
+      65% { opacity: 1; transform: scale(1.12) rotate(3deg); }
+      100% { opacity: 1; transform: scale(1) rotate(0deg); }
+    }
+
+    @keyframes emojiFloat {
+      0%, 100% { transform: translateY(0px) scale(1); }
+      50% { transform: translateY(-8px) scale(1.03); }
+    }
+
+    @keyframes haloPulse {
+      0%, 100% { transform: scale(0.96); opacity: 0.55; }
+      50% { transform: scale(1.12); opacity: 0.9; }
+    }
+
+    .emoji-stage {
+      opacity: 0;
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 96px;
+      height: 96px;
+    }
+
+    .emoji-stage.visible {
+      opacity: 1;
+      animation: emojiPop 0.55s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+    }
+
+    .emoji-stage.visible .emoji-glyph {
+      animation: emojiFloat 3.2s ease-in-out 0.55s infinite;
+    }
+
+    .emoji-halo {
+      position: absolute;
+      inset: 6px;
+      border-radius: 9999px;
+      background: radial-gradient(circle, rgba(34, 211, 238, 0.42) 0%, rgba(250, 204, 21, 0.14) 52%, transparent 72%);
+      filter: blur(8px);
+      animation: haloPulse 2.8s ease-in-out infinite;
+    }
+
+    .emoji-glyph {
+      position: relative;
+      font-size: 3.6rem;
+      line-height: 1;
+      filter: drop-shadow(0 10px 18px rgba(0, 0, 0, 0.45));
+      user-select: none;
+    }
+
+    /* Option Buttons */
+    .option-btn {
+      position: relative;
+      display: flex;
+      align-items: center;
+      gap: 0.9rem;
+      width: 100%;
+      text-align: left;
+      padding: 0.95rem 1.15rem;
+      border-radius: 1rem;
+      border: 1px solid rgba(103, 232, 249, 0.28);
+      background: linear-gradient(135deg, rgba(16, 33, 73, 0.92) 0%, rgba(10, 22, 52, 0.96) 100%);
+      color: #f8fafc;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.32), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+      transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease, background 0.25s ease, opacity 0.25s ease;
+      opacity: 0;
+      transform: translateX(-20px);
+      pointer-events: none;
+      cursor: pointer;
+    }
+
+    .option-btn.revealed {
+      opacity: 1;
+      transform: translateX(0);
+      transition: opacity 0.42s cubic-bezier(0.22, 1, 0.36, 1), transform 0.42s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.22s ease, box-shadow 0.22s ease, background 0.25s ease;
+    }
+
+    .option-btn.interactive {
+      pointer-events: auto;
+    }
+
+    .option-btn.interactive:hover {
+      transform: translateY(-2px);
+      border-color: rgba(250, 204, 21, 0.78);
+      box-shadow: 0 12px 26px rgba(0, 0, 0, 0.42), 0 0 18px rgba(34, 211, 238, 0.24);
+      background: linear-gradient(135deg, rgba(22, 46, 98, 0.96) 0%, rgba(14, 30, 68, 0.98) 100%);
+    }
+
+    .option-btn.interactive:active {
+      transform: scale(0.985);
+    }
+
+    .option-badge {
+      flex-shrink: 0;
+      width: 2.35rem;
+      height: 2.35rem;
+      border-radius: 0.72rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 0.95rem;
+      color: #041024;
+      background: linear-gradient(135deg, #facc15 0%, #f59e0b 100%);
+      box-shadow: 0 4px 12px rgba(250, 204, 21, 0.3);
+    }
+
+    @keyframes correctPulse {
+      0% { transform: scale(1); }
+      35% { transform: scale(1.028); }
+      100% { transform: scale(1); }
+    }
+
+    @keyframes wrongShake {
+      0%, 100% { transform: translateX(0); }
+      18% { transform: translateX(-8px); }
+      38% { transform: translateX(8px); }
+      58% { transform: translateX(-5px); }
+      78% { transform: translateX(5px); }
+    }
+
+    .option-btn.correct {
+      opacity: 1 !important;
+      border-color: #4ade80 !important;
+      background: linear-gradient(135deg, rgba(21, 128, 61, 0.95) 0%, rgba(22, 163, 74, 0.92) 100%) !important;
+      box-shadow: 0 0 28px rgba(34, 197, 94, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.25) !important;
+      animation: correctPulse 0.55s ease;
+    }
+
+    .option-btn.correct .option-badge {
+      background: #ffffff;
+      color: #15803d;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+    }
+
+    .option-btn.wrong {
+      opacity: 1 !important;
+      border-color: #f87171 !important;
+      background: linear-gradient(135deg, rgba(153, 27, 27, 0.95) 0%, rgba(220, 38, 38, 0.92) 100%) !important;
+      box-shadow: 0 0 26px rgba(239, 68, 68, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.2) !important;
+      animation: wrongShake 0.45s ease;
+    }
+
+    .option-btn.wrong .option-badge {
+      background: #ffffff;
+      color: #b91c1c;
+    }
+
+    .option-btn.dimmed {
+      opacity: 0.62 !important;
+    }
+
+    /* Circular Countdown Timer */
+    .timer-ring {
+      transform: rotate(-90deg);
+    }
+
+    .timer-ring-progress {
+      transition: stroke-dashoffset 0.2s linear, stroke 0.25s ease;
+    }
+
+    @keyframes urgentBeat {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.08); }
+    }
+
+    .timer-urgent {
+      animation: urgentBeat 0.7s ease-in-out infinite;
+    }
+
+    /* Gold Start Button */
+    .cta-btn {
+      background: linear-gradient(135deg, #fde047 0%, #facc15 45%, #eab308 100%);
+      color: #061024;
+      box-shadow: 0 12px 32px rgba(250, 204, 21, 0.36), inset 0 1px 0 rgba(255, 255, 255, 0.65);
+      transition: transform 0.2s ease, box-shadow 0.2s ease, filter 0.2s ease;
+    }
+
+    .cta-btn:hover {
+      transform: translateY(-2px) scale(1.015);
+      box-shadow: 0 16px 38px rgba(250, 204, 21, 0.48);
+      filter: brightness(1.04);
+    }
+
+    .cta-btn:active {
+      transform: scale(0.98);
+    }
+
+    /* Result Stat Cards */
+    .stat-card {
+      background: rgba(11, 23, 53, 0.85);
+      border: 1px solid rgba(34, 211, 238, 0.22);
+      border-radius: 1.1rem;
+      padding: 1rem;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
+    }
+
+    /* Progress Bar Shine */
+    .progress-fill {
+      background: linear-gradient(90deg, #06b6d4 0%, #22d3ee 55%, #facc15 100%);
+      box-shadow: 0 0 14px rgba(34, 211, 238, 0.5);
+      transition: width 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    /* Short Explanation Callout Below Options */
+    .explanation-box {
+      opacity: 0;
+      transform: translateY(10px) scale(0.985);
+      max-height: 0;
+      margin-top: 0;
+      padding: 0 1.15rem;
+      overflow: hidden;
+      border-radius: 1rem;
+      border: 1px solid rgba(34, 211, 238, 0);
+      background: linear-gradient(135deg, rgba(14, 116, 144, 0.24) 0%, rgba(15, 23, 42, 0.85) 100%);
+      box-shadow: 0 0 0 rgba(34, 211, 238, 0);
+      transition: opacity 0.4s ease, transform 0.4s cubic-bezier(0.22, 1, 0.36, 1), max-height 0.4s ease, margin-top 0.35s ease, padding 0.35s ease, border-color 0.35s ease, box-shadow 0.35s ease;
+    }
+
+    .explanation-box.visible {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+      max-height: 160px;
+      margin-top: 1.15rem;
+      padding: 0.9rem 1.15rem;
+      border-color: rgba(34, 211, 238, 0.42);
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.32), 0 0 18px rgba(34, 211, 238, 0.16);
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <!-- HEADER -->
+    <header class="w-full max-w-4xl mx-auto px-4 sm:px-6 pt-4 pb-2 flex items-center justify-between gap-3">
+      <div class="flex items-center gap-2.5 min-w-0">
+        <div class="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-gradient-to-br from-cyan-400 to-blue-600 flex items-center justify-center shadow-lg shadow-cyan-500/25 shrink-0">
+          <span class="text-lg sm:text-xl leading-none" aria-hidden="true">⚡</span>
+        </div>
+        <h1 class="brand-title font-black text-base sm:text-xl md:text-2xl truncate">
+          MR SEVEN7-AB QUIZ ARENA
+        </h1>
+      </div>
+
+      <button
+        id="soundToggleBtn"
+        type="button"
+        aria-label="Toggle Sound"
+        class="shrink-0 flex items-center gap-2 px-3.5 py-2 rounded-full border border-cyan-400/35 bg-slate-900/75 hover:bg-slate-800/90 text-xs sm:text-sm font-bold text-cyan-200 transition active:scale-95 shadow-md"
+      >
+        <span id="soundIcon" aria-hidden="true">🔊</span>
+        <span id="soundLabel">Sound ON</span>
+      </button>
+    </header>
+
+    <!-- MAIN CONTENT -->
+    <main class="flex-1 w-full max-w-4xl mx-auto px-4 sm:px-6 py-4 sm:py-6 flex flex-col justify-center">
+      <!-- START SCREEN -->
+      <section id="startScreen" class="glass-panel rounded-3xl p-6 sm:p-10 text-center question-enter">
+        <div class="inline-flex items-center justify-center w-20 h-20 sm:w-24 sm:h-24 rounded-full bg-gradient-to-br from-cyan-400/20 to-amber-400/15 border border-cyan-300/35 mb-5 shadow-xl shadow-cyan-500/10">
+          <span class="text-5xl sm:text-6xl leading-none" aria-hidden="true">🧬</span>
+        </div>
+
+        <p class="text-cyan-300 font-bold tracking-[0.22em] text-xs sm:text-sm uppercase mb-2">
+          MR SEVEN7-AB QUIZ ARENA
+        </p>
+
+        <h2 class="text-3xl sm:text-5xl font-black text-white tracking-tight mb-4">
+          Human Body Quiz
+        </h2>
+
+        <p class="text-slate-300 text-sm sm:text-base max-w-xl mx-auto leading-relaxed mb-8">
+          Test your knowledge across 20 progressive questions—from everyday body facts to fascinating human biology. Listen to each question, watch the 4 options appear, and beat the 10-second clock.
+        </p>
+
+        <button
+          id="startQuizBtn"
+          type="button"
+          class="cta-btn px-10 py-4 rounded-2xl font-black text-base sm:text-lg tracking-wide cursor-pointer"
+        >
+          START QUIZ
+        </button>
+      </section>
+
+      <!-- QUIZ SCREEN -->
+      <section id="quizScreen" class="hidden flex-col gap-4 sm:gap-5">
+        <!-- Minimal HUD: Question Number, Total, Progress Bar, Countdown Timer ONLY -->
+        <div class="glass-panel rounded-2xl px-4 sm:px-6 py-3.5 flex items-center justify-between gap-4">
+          <div class="flex-1 min-w-0">
+            <div class="flex items-baseline justify-between mb-2">
+              <span id="questionCounter" class="text-sm sm:text-base font-extrabold text-white tracking-wide">
+                1 / 20
+              </span>
+              <span id="timerLabel" class="text-xs sm:text-sm font-bold text-cyan-300 tabular-nums">
+                10s
+              </span>
+            </div>
+            <div class="w-full h-2.5 rounded-full bg-slate-800/90 overflow-hidden border border-white/5">
+              <div id="progressFill" class="progress-fill h-full rounded-full" style="width: 5%;"></div>
+            </div>
+          </div>
+
+          <!-- Circular Animated 10s Timer -->
+          <div id="timerWrapper" class="relative w-14 h-14 sm:w-16 sm:h-16 shrink-0 flex items-center justify-center">
+            <svg class="timer-ring w-full h-full" viewBox="0 0 64 64" aria-hidden="true">
+              <circle
+                cx="32"
+                cy="32"
+                r="26"
+                fill="rgba(4, 12, 32, 0.72)"
+                stroke="rgba(148, 163, 184, 0.22)"
+                stroke-width="6"
+              ></circle>
+              <circle
+                id="timerCircle"
+                class="timer-ring-progress"
+                cx="32"
+                cy="32"
+                r="26"
+                fill="none"
+                stroke="#22d3ee"
+                stroke-width="6"
+                stroke-linecap="round"
+                stroke-dasharray="163.36"
+                stroke-dashoffset="0"
+              ></circle>
+            </svg>
+            <span id="timerNumber" class="absolute text-lg sm:text-xl font-black text-white tabular-nums">
+              10
+            </span>
+          </div>
+        </div>
+
+        <!-- Question + Emoji + Options Card -->
+        <div id="questionCard" class="glass-panel rounded-3xl p-5 sm:p-8 flex flex-col items-center">
+          <h2
+            id="questionText"
+            class="text-lg sm:text-2xl md:text-[1.65rem] font-extrabold text-white text-center leading-snug max-w-3xl mb-5"
+          ></h2>
+
+          <!-- Emoji ONLY (no caption below it) -->
+          <div id="emojiStage" class="emoji-stage mb-5" aria-hidden="true">
+            <div class="emoji-halo"></div>
+            <span id="emojiGlyph" class="emoji-glyph"></span>
+          </div>
+
+          <!-- 4 Options Grid -->
+          <div id="optionsContainer" class="w-full grid grid-cols-1 md:grid-cols-2 gap-3 sm:gap-4"></div>
+
+          <!-- Short Explanation Displayed Below the 4 Options -->
+          <div id="explanationBox" class="explanation-box w-full text-center" aria-live="polite">
+            <p id="explanationText" class="text-sm sm:text-base font-medium text-cyan-100 leading-relaxed"></p>
+          </div>
+        </div>
+      </section>
+
+      <!-- RESULT SCREEN -->
+      <section id="resultScreen" class="hidden glass-panel rounded-3xl p-6 sm:p-10 text-center">
+        <div class="inline-flex items-center justify-center w-20 h-20 sm:w-24 sm:h-24 rounded-full bg-gradient-to-br from-amber-400/25 to-cyan-400/20 border border-amber-300/45 mb-4 shadow-xl shadow-amber-500/15">
+          <span id="resultEmoji" class="text-5xl sm:text-6xl leading-none" aria-hidden="true">🏆</span>
+        </div>
+
+        <h2 class="text-3xl sm:text-4xl font-black text-white mb-2">
+          Quiz Complete!
+        </h2>
+        <p id="resultMessage" class="text-cyan-200 text-sm sm:text-base font-medium mb-7"></p>
+
+        <div class="grid grid-cols-2 sm:grid-cols-3 gap-3 sm:gap-4 max-w-2xl mx-auto mb-8">
+          <div class="stat-card col-span-2 sm:col-span-1">
+            <p class="text-xs font-bold uppercase tracking-wider text-slate-400 mb-1">Final Score</p>
+            <p id="finalScore" class="text-2xl sm:text-3xl font-black text-amber-300 tabular-nums">0 / 20</p>
+          </div>
+          <div class="stat-card">
+            <p class="text-xs font-bold uppercase tracking-wider text-slate-400 mb-1">Correct</p>
+            <p id="finalCorrect" class="text-2xl sm:text-3xl font-black text-emerald-400 tabular-nums">0</p>
+          </div>
+          <div class="stat-card">
+            <p class="text-xs font-bold uppercase tracking-wider text-slate-400 mb-1">Incorrect</p>
+            <p id="finalIncorrect" class="text-2xl sm:text-3xl font-black text-rose-400 tabular-nums">0</p>
+          </div>
+          <div class="stat-card">
+            <p class="text-xs font-bold uppercase tracking-wider text-slate-400 mb-1">Accuracy</p>
+            <p id="finalAccuracy" class="text-2xl sm:text-3xl font-black text-cyan-300 tabular-nums">0%</p>
+          </div>
+          <div class="stat-card col-span-2 sm:col-span-2">
+            <p class="text-xs font-bold uppercase tracking-wider text-slate-400 mb-1">Best Streak</p>
+            <p id="finalStreak" class="text-2xl sm:text-3xl font-black text-white tabular-nums">0</p>
+          </div>
+        </div>
+
+        <button
+          id="playAgainBtn"
+          type="button"
+          class="cta-btn px-10 py-4 rounded-2xl font-black text-base sm:text-lg tracking-wide cursor-pointer"
+        >
+          PLAY AGAIN
+        </button>
+      </section>
+
+      <!-- FOOTER (Directly Below the Quiz Box) -->
+      <footer class="w-full mt-4 text-center">
+        <p class="text-[11px] sm:text-xs font-semibold tracking-[0.14em] text-slate-400/90 uppercase">
+          © MR SEVEN7-AB • LEARN SOMETHING NEW EVERY DAY
+        </p>
+      </footer>
+    </main>
+  </div>
+
+  <script>
+    (() => {
+      'use strict';
+
+      // ============================================================
+      // 1. QUIZ DATA: 20 Original, Progressive Human Body Questions
+      // ============================================================
+      const QUIZ_QUESTIONS = [
+        {
+          question: "Which organ pumps blood through every vessel in the human body?",
+          emoji: "🫀",
+          options: ["Lungs", "Heart", "Liver", "Kidney"],
+          answer: 1,
+          explanation: "Your heart beats about 100,000 times daily to circulate blood everywhere."
+        },
+        {
+          question: "What is the largest organ of the human body?",
+          emoji: "🛡️",
+          options: ["Liver", "Brain", "Skin", "Lungs"],
+          answer: 2,
+          explanation: "Your skin covers your whole body and shields you from germs and injury."
+        },
+        {
+          question: "How many bones are in a typical adult human skeleton?",
+          emoji: "🦴",
+          options: ["186", "206", "226", "246"],
+          answer: 1,
+          explanation: "Babies start with around 270 bones that slowly fuse into 206 as you grow."
+        },
+        {
+          question: "Which organ is primarily responsible for filtering waste from the blood to make urine?",
+          emoji: "💧",
+          options: ["Kidneys", "Stomach", "Pancreas", "Spleen"],
+          answer: 0,
+          explanation: "Your kidneys clean your blood daily, removing extra water and waste as urine."
+        },
+        {
+          question: "What is the longest and strongest bone in the human body?",
+          emoji: "🦵",
+          options: ["Humerus", "Tibia", "Femur", "Spine"],
+          answer: 2,
+          explanation: "The femur, your thigh bone, supports most of your weight when you stand."
+        },
+        {
+          question: "Which part of the human eye controls how much light enters?",
+          emoji: "👁️",
+          options: ["Retina", "Cornea", "Iris", "Optic nerve"],
+          answer: 2,
+          explanation: "The colored iris adjusts your pupil size to control how much light enters."
+        },
+        {
+          question: "Which type of blood cell helps your body fight off infections?",
+          emoji: "🦠",
+          options: ["Red blood cells", "White blood cells", "Platelets", "Plasma cells"],
+          answer: 1,
+          explanation: "White blood cells act as your body's defenders against germs and viruses."
+        },
+        {
+          question: "Where is the smallest bone in the human body located?",
+          emoji: "👂",
+          options: ["Nose", "Finger", "Middle ear", "Jaw"],
+          answer: 2,
+          explanation: "The tiny stapes bone sits in your middle ear and helps you hear sounds."
+        },
+        {
+          question: "Which organ produces bile to help break down fats during digestion?",
+          emoji: "🧪",
+          options: ["Liver", "Heart", "Appendix", "Thyroid"],
+          answer: 0,
+          explanation: "Your liver makes bile, which helps break down fats in your food."
+        },
+        {
+          question: "About how much of the body's total energy does the human brain use at rest?",
+          emoji: "🧠",
+          options: ["About 5%", "About 10%", "About 20%", "About 50%"],
+          answer: 2,
+          explanation: "Though small, your brain uses roughly 20% of your resting energy every day."
+        },
+        {
+          question: "Which blood type is commonly known as the universal red blood cell donor?",
+          emoji: "🩸",
+          options: ["AB positive", "O negative", "A positive", "B negative"],
+          answer: 1,
+          explanation: "O negative blood can safely be given to almost anyone in an emergency."
+        },
+        {
+          question: "Which muscle sits beneath the lungs and drives most of your breathing?",
+          emoji: "🫁",
+          options: ["Biceps", "Diaphragm", "Trapezius", "Deltoid"],
+          answer: 1,
+          explanation: "The diaphragm pulls downward to draw fresh air smoothly into your lungs."
+        },
+        {
+          question: "Which part of the brain coordinates balance, posture, and smooth movement?",
+          emoji: "⚖️",
+          options: ["Cerebellum", "Frontal lobe", "Hippocampus", "Amygdala"],
+          answer: 0,
+          explanation: "Your cerebellum sits at the back of the brain and keeps you balanced."
+        },
+        {
+          question: "What is the hardest natural substance found in the human body?",
+          emoji: "🦷",
+          options: ["Compact bone", "Cartilage", "Tooth enamel", "Keratin"],
+          answer: 2,
+          explanation: "Tooth enamel is even harder than bone, protecting your teeth when you chew."
+        },
+        {
+          question: "Which tiny air sacs in the lungs allow oxygen to pass into the bloodstream?",
+          emoji: "🌬️",
+          options: ["Nephrons", "Alveoli", "Villi", "Synapses"],
+          answer: 1,
+          explanation: "Millions of tiny alveoli move oxygen from the air straight into your blood."
+        },
+        {
+          question: "Which hormone lowers blood sugar by helping cells absorb glucose?",
+          emoji: "🍬",
+          options: ["Adrenaline", "Insulin", "Melatonin", "Cortisol"],
+          answer: 1,
+          explanation: "Insulin unlocks your cells so sugar can enter and fuel your body."
+        },
+        {
+          question: "Which organ is unique for its remarkable ability to regenerate lost tissue?",
+          emoji: "🌱",
+          options: ["Liver", "Heart", "Lungs", "Kidneys"],
+          answer: 0,
+          explanation: "Your liver can remarkably regrow itself back to full size after damage."
+        },
+        {
+          question: "Where is most of the water from digested food absorbed back into the body?",
+          emoji: "🔄",
+          options: ["Stomach", "Esophagus", "Large intestine", "Gallbladder"],
+          answer: 2,
+          explanation: "The large intestine absorbs most remaining water before waste leaves your body."
+        },
+        {
+          question: "Which insulating fatty layer speeds up electrical signals along nerve fibers?",
+          emoji: "⚡",
+          options: ["Myelin sheath", "Collagen", "Dermis", "Periosteum"],
+          answer: 0,
+          explanation: "The myelin sheath wraps nerve fibers so signals travel much faster."
+        },
+        {
+          question: "What tiny protein structures inside cells act as factories to assemble new proteins?",
+          emoji: "🧬",
+          options: ["Lysosomes", "Ribosomes", "Mitochondria", "Vacuoles"],
+          answer: 1,
+          explanation: "Ribosomes act like tiny factories that build proteins your cells need."
+        }
+      ];
+
+      // ============================================================
+      // 2. DOM REFERENCES
+      // ============================================================
+      const startScreen = document.getElementById('startScreen');
+      const quizScreen = document.getElementById('quizScreen');
+      const resultScreen = document.getElementById('resultScreen');
+
+      const startQuizBtn = document.getElementById('startQuizBtn');
+      const playAgainBtn = document.getElementById('playAgainBtn');
+      const soundToggleBtn = document.getElementById('soundToggleBtn');
+      const soundIcon = document.getElementById('soundIcon');
+      const soundLabel = document.getElementById('soundLabel');
+
+      const questionCounter = document.getElementById('questionCounter');
+      const progressFill = document.getElementById('progressFill');
+      const timerLabel = document.getElementById('timerLabel');
+      const timerWrapper = document.getElementById('timerWrapper');
+      const timerCircle = document.getElementById('timerCircle');
+      const timerNumber = document.getElementById('timerNumber');
+
+      const questionCard = document.getElementById('questionCard');
+      const questionText = document.getElementById('questionText');
+      const emojiStage = document.getElementById('emojiStage');
+      const emojiGlyph = document.getElementById('emojiGlyph');
+      const optionsContainer = document.getElementById('optionsContainer');
+      const explanationBox = document.getElementById('explanationBox');
+      const explanationText = document.getElementById('explanationText');
+
+      const resultEmoji = document.getElementById('resultEmoji');
+      const resultMessage = document.getElementById('resultMessage');
+      const finalScore = document.getElementById('finalScore');
+      const finalCorrect = document.getElementById('finalCorrect');
+      const finalIncorrect = document.getElementById('finalIncorrect');
+      const finalAccuracy = document.getElementById('finalAccuracy');
+      const finalStreak = document.getElementById('finalStreak');
+
+      const LETTERS = ['A', 'B', 'C', 'D'];
+      const TIMER_SECONDS = 10;
+      const CIRCLE_CIRCUMFERENCE = 2 * Math.PI * 26; // ~163.36
+
+      // ============================================================
+      // 3. STRICT STATE & TOKEN MANAGEMENT
+      // ============================================================
+      let soundEnabled = true;
+      let audioCtx = null;
+
+      let currentIndex = 0;
+      let score = 0;
+      let correctCount = 0;
+      let incorrectCount = 0;
+      let currentStreak = 0;
+      let bestStreak = 0;
+
+      // Unique token incremented on every question start / restart to invalidate stale callbacks
+      let activeToken = 0;
+      let questionPhase = 'IDLE'; // IDLE | INTRO | NARRATING | OPTIONS | COUNTDOWN | REVEALED | TRANSITION | FINISHED
+      let countdownInterval = null;
+      let activeTimeouts = [];
+      let selectedVoice = null;
+      let speechKeepAlive = null;
+
+      function nextToken() {
+        activeToken += 1;
+        clearAllTimers();
+        cancelSpeech();
+        return activeToken;
+      }
+
+      function isTokenValid(token) {
+        return token === activeToken;
+      }
+
+      function schedule(token, fn, ms) {
+        const id = setTimeout(() => {
+          if (isTokenValid(token)) fn();
+        }, ms);
+        activeTimeouts.push(id);
+        return id;
+      }
+
+      function clearAllTimers() {
+        if (countdownInterval !== null) {
+          clearInterval(countdownInterval);
+          countdownInterval = null;
+        }
+        while (activeTimeouts.length > 0) {
+          clearTimeout(activeTimeouts.pop());
+        }
+      }
+
+      // ============================================================
+      // 4. WEB AUDIO API (ZERO EXTERNAL SOUND FILES)
+      // ============================================================
+      function ensureAudioContext() {
+        try {
+          if (!audioCtx) {
+            const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+            if (AudioContextClass) {
+              audioCtx = new AudioContextClass();
+            }
+          }
+          if (audioCtx && audioCtx.state === 'suspended') {
+            audioCtx.resume().catch(() => {});
+          }
+        } catch (err) {
+          // Audio unavailable
+        }
+      }
+
+      function playTickSound(secondsLeft) {
+        if (!soundEnabled || !audioCtx) return;
+        try {
+          const now = audioCtx.currentTime;
+          const osc = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+          osc.type = secondsLeft <= 3 ? 'triangle' : 'sine';
+          osc.frequency.setValueAtTime(secondsLeft <= 3 ? 980 : 760, now);
+          osc.frequency.exponentialRampToValueAtTime(secondsLeft <= 3 ? 620 : 480, now + 0.055);
+          gain.gain.setValueAtTime(0.001, now);
+          gain.gain.linearRampToValueAtTime(secondsLeft <= 3 ? 0.14 : 0.09, now + 0.008);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.075);
+          osc.connect(gain);
+          gain.connect(audioCtx.destination);
+          osc.start(now);
+          osc.stop(now + 0.08);
+        } catch (err) {}
+      }
+
+      function playCorrectSound() {
+        if (!soundEnabled || !audioCtx) return;
+        try {
+          const now = audioCtx.currentTime;
+          const notes = [523.25, 659.25, 783.99, 1046.5];
+          notes.forEach((freq, idx) => {
+            const osc = audioCtx.createOscillator();
+            const gain = audioCtx.createGain();
+            osc.type = 'triangle';
+            osc.frequency.setValueAtTime(freq, now + idx * 0.075);
+            gain.gain.setValueAtTime(0.001, now + idx * 0.075);
+            gain.gain.linearRampToValueAtTime(0.14, now + idx * 0.075 + 0.02);
+            gain.gain.exponentialRampToValueAtTime(0.001, now + idx * 0.075 + 0.34);
+            osc.connect(gain);
+            gain.connect(audioCtx.destination);
+            osc.start(now + idx * 0.075);
+            osc.stop(now + idx * 0.075 + 0.36);
+          });
+        } catch (err) {}
+      }
+
+      function playWrongSound() {
+        if (!soundEnabled || !audioCtx) return;
+        try {
+          const now = audioCtx.currentTime;
+          const osc = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+          osc.type = 'sawtooth';
+          osc.frequency.setValueAtTime(220, now);
+          osc.frequency.exponentialRampToValueAtTime(125, now + 0.32);
+          gain.gain.setValueAtTime(0.001, now);
+          gain.gain.linearRampToValueAtTime(0.11, now + 0.02);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.36);
+          osc.connect(gain);
+          gain.connect(audioCtx.destination);
+          osc.start(now);
+          osc.stop(now + 0.38);
+        } catch (err) {}
+      }
+
+      // ============================================================
+      // 5. NATURAL WEB SPEECH API (ANDROID CHROME SAFE)
+      // ============================================================
+      function scoreVoice(voice) {
+        if (!voice || !/^en/i.test(voice.lang)) return -1;
+        const name = (voice.name || '').toLowerCase();
+        const lang = (voice.lang || '').toLowerCase();
+        let score = 0;
+
+        if (lang === 'en-us' || lang === 'en-gb') score += 15;
+        else if (lang.startsWith('en-')) score += 8;
+
+        // Top-tier natural voices
+        if (name.includes('google us english')) score += 120;
+        else if (name.includes('google uk english female')) score += 115;
+        else if (name.includes('google uk english male')) score += 110;
+
+        // Microsoft Natural / Online voices
+        if (/\b(aria|jenny|guy|sonia|libby|emma|ava|andrew|brian)\b/.test(name)) score += 95;
+        if (name.includes('natural')) score += 90;
+        if (name.includes('online')) score += 75;
+
+        // Apple natural voices
+        if (/\b(samantha|ava|siri|daniel|karen)\b/.test(name)) score += 88;
+
+        // General quality hints
+        if (name.includes('neural')) score += 85;
+        if (name.includes('premium')) score += 80;
+        if (name.includes('enhanced')) score += 70;
+        if (voice.localService === false) score += 10;
+
+        return score;
+      }
+
+      function loadPreferredVoice() {
+        if (!('speechSynthesis' in window)) return;
+        try {
+          const voices = window.speechSynthesis.getVoices();
+          if (!voices || voices.length === 0) return;
+
+          let bestVoice = null;
+          let bestScore = -1;
+          for (let i = 0; i < voices.length; i += 1) {
+            const s = scoreVoice(voices[i]);
+            if (s > bestScore) {
+              bestScore = s;
+              bestVoice = voices[i];
+            }
+          }
+          selectedVoice = bestVoice || voices[0];
+        } catch (err) {}
+      }
+
+      if ('speechSynthesis' in window) {
+        loadPreferredVoice();
+        window.speechSynthesis.onvoiceschanged = loadPreferredVoice;
+      }
+
+      function clearSpeechKeepAlive() {
+        if (speechKeepAlive !== null) {
+          clearInterval(speechKeepAlive);
+          speechKeepAlive = null;
+        }
+      }
+
+      function cancelSpeech() {
+        clearSpeechKeepAlive();
+        try {
+          if ('speechSynthesis' in window) {
+            window.speechSynthesis.cancel();
+          }
+        } catch (err) {}
+      }
+
+      function speakText(text, token, rate, pitch, onDone) {
+        let finished = false;
+        const finishOnce = () => {
+          if (finished) return;
+          finished = true;
+          clearSpeechKeepAlive();
+          if (isTokenValid(token) && typeof onDone === 'function') {
+            onDone();
+          }
+        };
+
+        // Fallback if sound is muted or speechSynthesis unavailable
+        if (!soundEnabled || !('speechSynthesis' in window)) {
+          const readingMs = Math.min(Math.max(text.length * 42, 1600), 6500);
+          schedule(token, finishOnce, readingMs);
+          return;
+        }
+
+        try {
+          cancelSpeech();
+          if (!selectedVoice) loadPreferredVoice();
+
+          const utterance = new SpeechSynthesisUtterance(text);
+          utterance.lang = selectedVoice ? selectedVoice.lang : 'en-US';
+          if (selectedVoice) utterance.voice = selectedVoice;
+          utterance.rate = rate;
+          utterance.pitch = pitch;
+
+          // Periodic resume safeguard for Android Chrome long-utterance stalls
+          speechKeepAlive = setInterval(() => {
+            if (!isTokenValid(token)) {
+              clearSpeechKeepAlive();
+              return;
+            }
+            try {
+              if (window.speechSynthesis.speaking && window.speechSynthesis.paused) {
+                window.speechSynthesis.resume();
+              }
+            } catch (err) {}
+          }, 3000);
+
+          // Safety fallback timeout in case Android Chrome drops onend
+          const estimatedMs = Math.min(Math.max(text.length * 85, 2800), 16000);
+          const safetyTimer = setTimeout(() => {
+            finishOnce();
+          }, estimatedMs);
+          activeTimeouts.push(safetyTimer);
+
+          utterance.onend = () => {
+            clearTimeout(safetyTimer);
+            finishOnce();
+          };
+          utterance.onerror = () => {
+            clearTimeout(safetyTimer);
+            finishOnce();
+          };
+
+          window.speechSynthesis.speak(utterance);
+        } catch (err) {
+          schedule(token, finishOnce, 2200);
+        }
+      }
+
+      // ============================================================
+      // 6. TIMER UI HELPERS
+      // ============================================================
+      function resetTimerUI() {
+        timerNumber.textContent = String(TIMER_SECONDS);
+        timerLabel.textContent = `${TIMER_SECONDS}s`;
+        timerCircle.style.strokeDasharray = String(CIRCLE_CIRCUMFERENCE);
+        timerCircle.style.strokeDashoffset = '0';
+        timerCircle.style.stroke = '#22d3ee';
+        timerWrapper.classList.remove('timer-urgent');
+      }
+
+      function updateTimerUI(secondsLeft) {
+        const clamped = Math.max(0, secondsLeft);
+        timerNumber.textContent = String(clamped);
+        timerLabel.textContent = `${clamped}s`;
+        const progress = clamped / TIMER_SECONDS;
+        timerCircle.style.strokeDashoffset = String(CIRCLE_CIRCUMFERENCE * (1 - progress));
+
+        if (clamped <= 3 && clamped > 0) {
+          timerCircle.style.stroke = '#ef4444';
+          timerWrapper.classList.add('timer-urgent');
+        } else if (clamped <= 5 && clamped > 0) {
+          timerCircle.style.stroke = '#facc15';
+          timerWrapper.classList.remove('timer-urgent');
+        } else {
+          timerCircle.style.stroke = '#22d3ee';
+          timerWrapper.classList.remove('timer-urgent');
+        }
+      }
+
+      // ============================================================
+      // 7. EXACT 10-STEP AUTOMATIC QUIZ SEQUENCE
+      // ============================================================
+      function startQuiz() {
+        ensureAudioContext();
+        // Prime speechSynthesis on user gesture for Android Chrome
+        if ('speechSynthesis' in window) {
+          try {
+            const primer = new SpeechSynthesisUtterance('');
+            primer.volume = 0;
+            window.speechSynthesis.speak(primer);
+          } catch (err) {}
+        }
+
+        currentIndex = 0;
+        score = 0;
+        correctCount = 0;
+        incorrectCount = 0;
+        currentStreak = 0;
+        bestStreak = 0;
+
+        startScreen.classList.add('hidden');
+        resultScreen.classList.add('hidden');
+        quizScreen.classList.remove('hidden');
+        quizScreen.classList.add('flex');
+
+        loadQuestion(currentIndex);
+      }
+
+      function loadQuestion(index) {
+        const token = nextToken();
+        questionPhase = 'INTRO';
+
+        const q = QUIZ_QUESTIONS[index];
+        const total = QUIZ_QUESTIONS.length;
+
+        // Update minimal HUD
+        questionCounter.textContent = `${index + 1} / ${total}`;
+        progressFill.style.width = `${((index + 1) / total) * 100}%`;
+        resetTimerUI();
+
+        // Prepare card entrance
+        questionCard.classList.remove('question-exit', 'question-enter');
+        void questionCard.offsetWidth; // force reflow
+        questionCard.classList.add('question-enter');
+
+        // Step 1: Show question text
+        questionText.textContent = q.question;
+
+        // Reset short explanation panel below options
+        explanationBox.classList.remove('visible');
+        explanationText.textContent = '';
+
+        // Hide emoji until narration starts
+        emojiStage.classList.remove('visible');
+        emojiGlyph.textContent = q.emoji;
+
+        // Build 4 hidden option buttons (keep them invisible until Step 4)
+        optionsContainer.innerHTML = '';
+        const optionButtons = q.options.map((optText, optIndex) => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'option-btn';
+          btn.setAttribute('data-index', String(optIndex));
+          btn.innerHTML = `
+            <span class="option-badge">${LETTERS[optIndex]}</span>
+            <span class="text-sm sm:text-base font-bold leading-snug text-white">${optText}</span>
+          `;
+          btn.addEventListener('click', () => handleOptionSelect(optIndex, token));
+          optionsContainer.appendChild(btn);
+          return btn;
+        });
+
+        // Step 2: Speak the question naturally (after brief entrance settle)
+        schedule(token, () => {
+          questionPhase = 'NARRATING';
+          let narrationFinished = false;
+          let optionsFinished = false;
+
+          const tryStartCountdown = () => {
+            if (!isTokenValid(token)) return;
+            if (narrationFinished && optionsFinished) {
+              startCountdown(token);
+            }
+          };
+
+          // Step 3: Pop relevant emoji smoothly during question start
+          schedule(token, () => {
+            emojiStage.classList.add('visible');
+          }, 260);
+
+          // Step 4: Reveal 4 options one after another (DO NOT speak options)
+          schedule(token, () => {
+            questionPhase = 'OPTIONS';
+            optionButtons.forEach((btn, i) => {
+              schedule(token, () => {
+                btn.classList.add('revealed');
+                if (i === optionButtons.length - 1) {
+                  schedule(token, () => {
+                    optionsFinished = true;
+                    tryStartCountdown();
+                  }, 320);
+                }
+              }, i * 320);
+            });
+          }, 680);
+
+          // Speak question text with a warm, natural pause and prosody
+          speakText(`... ${q.question}`, token, 0.96, 1.03, () => {
+            narrationFinished = true;
+            tryStartCountdown();
+          });
+        }, 420);
+      }
+
+      // Step 5 & 6: Full 10-second countdown with ticking SFX
+      function startCountdown(token) {
+        if (!isTokenValid(token) || questionPhase === 'REVEALED') return;
+        questionPhase = 'COUNTDOWN';
+
+        // Enable click interaction on all 4 options
+        const buttons = optionsContainer.querySelectorAll('.option-btn');
+        buttons.forEach(btn => btn.classList.add('interactive'));
+
+        let secondsLeft = TIMER_SECONDS;
+        updateTimerUI(secondsLeft);
+        playTickSound(secondsLeft);
+
+        countdownInterval = setInterval(() => {
+          if (!isTokenValid(token)) {
+            clearInterval(countdownInterval);
+            countdownInterval = null;
+            return;
+          }
+          secondsLeft -= 1;
+          updateTimerUI(secondsLeft);
+
+          if (secondsLeft > 0) {
+            playTickSound(secondsLeft);
+          } else {
+            clearInterval(countdownInterval);
+            countdownInterval = null;
+            revealAnswer(null, token);
+          }
+        }, 1000);
+      }
+
+      function handleOptionSelect(selectedIndex, token) {
+        if (!isTokenValid(token) || questionPhase !== 'COUNTDOWN') return;
+        if (countdownInterval !== null) {
+          clearInterval(countdownInterval);
+          countdownInterval = null;
+        }
+        revealAnswer(selectedIndex, token);
+      }
+
+      // Step 7, 8, 9, 10: Reveal Answer, Speak Explanation, Wait, Advance
+      function revealAnswer(selectedIndex, token) {
+        if (!isTokenValid(token) || questionPhase === 'REVEALED') return;
+        questionPhase = 'REVEALED';
+        timerWrapper.classList.remove('timer-urgent');
+
+        const q = QUIZ_QUESTIONS[currentIndex];
+        const buttons = optionsContainer.querySelectorAll('.option-btn');
+
+        // Lock all buttons & keep all 4 options visible
+        buttons.forEach((btn, idx) => {
+          btn.classList.remove('interactive');
+          if (idx === q.answer) {
+            btn.classList.add('correct');
+          } else if (selectedIndex !== null && idx === selectedIndex && selectedIndex !== q.answer) {
+            btn.classList.add('wrong');
+          } else {
+            btn.classList.add('dimmed');
+          }
+        });
+
+        const isCorrect = selectedIndex === q.answer;
+        if (isCorrect) {
+          score += 1;
+          correctCount += 1;
+          currentStreak += 1;
+          if (currentStreak > bestStreak) bestStreak = currentStreak;
+          playCorrectSound();
+        } else {
+          incorrectCount += 1;
+          currentStreak = 0;
+        // Step 8: Display short explanation below options and speak it clearly
+        const correctText = q.options[q.answer];
+        explanationText.textContent = q.explanation;
+        explanationBox.classList.add('visible');
+
+        const announcement = `The correct answer is... ${correctText}. ${q.explanation}`;
+
+        schedule(token, () => {
+          // Step 9: Wait until ENTIRE explanation finishes speaking
+          speakText(announcement, token, 0.95, 1.03, () => {
+            // Step 10: Smooth transition to next question or final results
+            questionPhase = 'TRANSITION';
+            schedule(token, () => {
+              questionCard.classList.remove('question-enter');
+              questionCard.classList.add('question-exit');
+              schedule(token, () => {
+                if (currentIndex + 1 < QUIZ_QUESTIONS.length) {
+                  currentIndex += 1;
+                  loadQuestion(currentIndex);
+                } else {
+                  showResults();
+                }
+              }, 390);
+            }, 450);
+          });
+        }, 480);
+      }
+
+      // ============================================================
+      // 8. FINAL RESULT SCREEN
+      // ============================================================
+      function showResults() {
+        nextToken();
+        questionPhase = 'FINISHED';
+
+        const total = QUIZ_QUESTIONS.length;
+        const accuracy = Math.round((correctCount / total) * 100);
+
+        finalScore.textContent = `${score} / ${total}`;
+        finalCorrect.textContent = String(correctCount);
+        finalIncorrect.textContent = String(incorrectCount);
+        finalAccuracy.textContent = `${accuracy}%`;
+        finalStreak.textContent = String(bestStreak);
+
+        if (accuracy >= 90) {
+          resultEmoji.textContent = '🏆';
+          resultMessage.textContent = 'Outstanding mastery! You conquered the Human Body Quiz Arena.';
+        } else if (accuracy >= 70) {
+          resultEmoji.textContent = '🌟';
+          resultMessage.textContent = 'Impressive knowledge! You know your human biology well.';
+        } else if (accuracy >= 50) {
+          resultEmoji.textContent = '👏';
+          resultMessage.textContent = 'Solid effort! Play again to sharpen your biology streak.';
+        } else {
+          resultEmoji.textContent = '🧠';
+          resultMessage.textContent = 'Great learning session! Every round builds your brain power.';
+        }
+
+        quizScreen.classList.add('hidden');
+        quizScreen.classList.remove('flex');
+        resultScreen.classList.remove('hidden');
+        resultScreen.classList.add('question-enter');
+      }
+
+      // ============================================================
+      // 9. EVENT LISTENERS
+      // ============================================================
+      startQuizBtn.addEventListener('click', startQuiz);
+      playAgainBtn.addEventListener('click', startQuiz);
+
+      soundToggleBtn.addEventListener('click', () => {
+        ensureAudioContext();
+        soundEnabled = !soundEnabled;
+        if (soundEnabled) {
+          soundIcon.textContent = '🔊';
+          soundLabel.textContent = 'Sound ON';
+        } else {
+          soundIcon.textContent = '🔇';
+          soundLabel.textContent = 'Sound OFF';
+          cancelSpeech();
+        }
+      });
+    })();
+  </script>
+</body>
+</html>
+```
